@@ -8,7 +8,7 @@ const site = process.env.NEXT_PUBLIC_SITE_URL
   : process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000";
-const title = "Muhammed Fahad & Ayisha Nasrin | Nikah Invitation";
+const title = "Fahad & Ayisha | Nikah Invitation";
 const description = "You are warmly invited to our Nikah on 30 January 2027.";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
