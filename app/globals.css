@@ -13,7 +13,7 @@ background:radial-gradient(ellipse at 50% 0,var(--blush),transparent 65%),radial
 .hero::before{top:-10px;left:-14px;width:190px;height:190px;animation:sway 9s ease-in-out infinite}
 .hero::after{bottom:-10px;right:-14px;width:190px;height:190px;transform:rotate(180deg);animation:sway2 11s ease-in-out infinite}
 .hero>*{position:relative;z-index:1}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(3.4rem,17vw,5.6rem);line-height:1.05;letter-spacing:0;text-transform:none;margin:.2em 0;animation:rise 1.4s ease both}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,13vw,4.4rem);line-height:1.15;letter-spacing:.08em;text-transform:uppercase;margin:.2em 0;animation:rise 1.4s ease both}
 h1 em{display:block;font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:2.2rem;color:var(--gold);margin:.05em 0}
 .hero .lead{font-style:italic;color:#6b5a53}
 .date{font-size:1.55rem;line-height:1.5;letter-spacing:.04em}

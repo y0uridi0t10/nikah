@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans, Allura } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Reem_Kufi } from "next/font/google";
 import "./globals.css";
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif" });
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
-const display = Allura({ subsets: ["latin"], weight: "400", variable: "--font-display" });
+const display = Reem_Kufi({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display" });
 const site = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
   : process.env.VERCEL_PROJECT_PRODUCTION_URL
