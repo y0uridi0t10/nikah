@@ -1,0 +1,41 @@
+diff --git a/app/globals.css b/app/globals.css
+index e08f35e..d90bed0 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -1,4 +1,4 @@
+-:root{--ivory:#FFFDF8;--blush:#F4E4E8;--rose:#D8A7B1;--sage:#DCE5D8;--gold:#C6A56B;--beige:#EDE4D6;--ink:#403530;--serif:var(--font-serif),Georgia,serif;--sans:var(--font-sans),system-ui,sans-serif;
++:root{--ivory:#FFFDF8;--blush:#F4E4E8;--rose:#D8A7B1;--sage:#DCE5D8;--gold:#C6A56B;--beige:#EDE4D6;--ink:#403530;--serif:var(--font-serif),Georgia,serif;--sans:var(--font-sans),system-ui,sans-serif;--display:var(--font-display),var(--font-sans),system-ui,sans-serif;
+ --spray:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M8 192C60 150 92 92 150 18' stroke='%23b9c9b3' stroke-width='2' fill='none'/%3E%3Cg fill='%23DCE5D8' stroke='%23b9c9b3' stroke-width='.8'%3E%3Cellipse cx='40' cy='152' rx='18' ry='7' transform='rotate(-35 40 152)'/%3E%3Cellipse cx='66' cy='128' rx='18' ry='7' transform='rotate(-70 66 128)'/%3E%3Cellipse cx='88' cy='112' rx='17' ry='6' transform='rotate(-25 88 112)'/%3E%3Cellipse cx='112' cy='84' rx='16' ry='6' transform='rotate(-75 112 84)'/%3E%3Cellipse cx='132' cy='52' rx='14' ry='5' transform='rotate(-35 132 52)'/%3E%3C/g%3E%3Cg transform='translate(104 118)'%3E%3Cg fill='%23D8A7B1'%3E%3Cellipse rx='7' ry='13' cy='-11'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(72)'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(144)'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(216)'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='5' fill='%23C6A56B'/%3E%3C/g%3E%3Cg transform='translate(150 60) scale(.7)'%3E%3Cg fill='%23F4E4E8' stroke='%23D8A7B1' stroke-width='1'%3E%3Cellipse rx='7' ry='13' cy='-11'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(72)'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(144)'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(216)'/%3E%3Cellipse rx='7' ry='13' cy='-11' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='5' fill='%23C6A56B'/%3E%3C/g%3E%3Ccircle cx='60' cy='168' r='5' fill='%23F4E4E8' stroke='%23D8A7B1'/%3E%3Ccircle cx='28' cy='178' r='3.5' fill='%23D8A7B1'/%3E%3C/svg%3E")}
+ *{box-sizing:border-box}html{scroll-behavior:smooth}
+ body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden;
+@@ -13,7 +13,7 @@ background:radial-gradient(ellipse at 50% 0,var(--blush),transparent 65%),radial
+ .hero::before{top:-10px;left:-14px;width:190px;height:190px;animation:sway 9s ease-in-out infinite}
+ .hero::after{bottom:-10px;right:-14px;width:190px;height:190px;transform:rotate(180deg);animation:sway2 11s ease-in-out infinite}
+ .hero>*{position:relative;z-index:1}
+-h1{font-weight:400;font-size:clamp(2.1rem,9vw,3.5rem);line-height:1.2;letter-spacing:.14em;text-transform:uppercase;margin:.3em 0;animation:rise 1.4s ease both}
++h1{font-family:var(--display);font-weight:300;font-size:clamp(1.9rem,8vw,3.1rem);line-height:1.25;letter-spacing:.28em;text-transform:uppercase;margin:.3em 0;animation:rise 1.4s ease both}
+ h1 em{display:block;font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;font-size:2.4rem;color:var(--gold);margin:.1em 0}
+ .hero .lead{font-style:italic;color:#6b5a53}
+ .date{font-size:1.55rem;line-height:1.5;letter-spacing:.04em}
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 69fe243..2947f05 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,8 +1,9 @@
+ import type { Metadata, Viewport } from "next";
+-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
++import { Cormorant_Garamond, DM_Sans, Jost } from "next/font/google";
+ import "./globals.css";
+ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif" });
+ const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
++const display = Jost({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-display" });
+ const site = process.env.NEXT_PUBLIC_SITE_URL
+   ? process.env.NEXT_PUBLIC_SITE_URL
+   : process.env.VERCEL_PROJECT_PRODUCTION_URL
+@@ -22,5 +23,5 @@ export const metadata: Metadata = {
+ };
+ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+ export default function Root({ children }: { children: React.ReactNode }) {
+-  return <html lang="en"><body className={`${serif.variable} ${sans.variable}`}>{children}</body></html>;
++  return <html lang="en"><body className={`${serif.variable} ${sans.variable} ${display.variable}`}>{children}</body></html>;
+ }
