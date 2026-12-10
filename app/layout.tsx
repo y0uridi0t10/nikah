@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Jost } from "next/font/google";
 import "./globals.css";
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-serif" });
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const display = Jost({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-display" });
 const site = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL
   : process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -22,5 +23,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function Root({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body className={`${serif.variable} ${sans.variable}`}>{children}</body></html>;
+  return <html lang="en"><body className={`${serif.variable} ${sans.variable} ${display.variable}`}>{children}</body></html>;
 }
